@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود و ثبت‌نام | طیف آبی</title>
+    <style>
+        :root {
+            --blue-darkest: #000c1a;
+            --blue-dark: #002b5c;
+            --blue-medium: #0077be;
+            --blue-sky: #38bdf8;
+            --blue-cyan: #06b6d4;
+            --error-color: #ff4d4d;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--blue-darkest), var(--blue-dark), var(--blue-medium), var(--blue-sky), var(--blue-cyan));
+            background-size: 300% 300%;
+            animation: gradientBG 10s ease infinite;
+            font-family: 'Tahoma', sans-serif;
+            perspective: 1000px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* کانتینر کارت سه بعدی */
+        .card-container {
+            width: 420px;
+            height: 600px;
+            position: relative;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .card-container.flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* صفخات رو و پشت کارت */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background: rgba(0, 43, 92, 0.45);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(127, 219, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-sizing: border-box;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-face {
+            z-index: 2;
+        }
+
+        .register-face {
+            transform: rotateY(180deg);
+        }
+
+        h2 {
+            color: #e0f2fe;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .input-group {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            background: rgba(255, 255, 255, 0.85);
+            outline: none;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--blue-sky);
+            background: #ffffff;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+
+        input.error {
+            border: 2px solid var(--error-color);
+            background: #ffe6e6;
+        }
+
+        .error-message {
+            color: #ff8080;
+            font-size: 0.75rem;
+            margin-top: 3px;
+            display: none;
+            text-align: right;
+            width: 100%;
+        }
+
+        /* بخش کد تایید */
+        .captcha-box {
+            width: 100%;
+            background: rgba(0, 119, 190, 0.3);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px dashed var(--blue-sky);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .captcha-code {
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #7dd3fc;
+            font-size: 1.2rem;
+            background: rgba(0,0,0,0.3);
+            padding: 5px 15px;
+            border-radius: 5px;
+            user-select: none;
+        }
+
+        .refresh-captcha {
+            background: transparent;
+            border: none;
+            color: #38bdf8;
+            cursor: pointer;
+            font-size: 0.85rem;
+            text-decoration: underline;
+        }
+
+        /* دکمه‌ها */
+        button.action-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--blue-medium), var(--blue-cyan));
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+        }
+
+        button.action-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.6);
+        }
+
+        .switch-btn {
+            background: transparent;
+            border: none;
+            color: #bae6fd;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .switch-btn:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container" id="cardContainer">
+        
+        <!-- صفحه ورود (روی کارت) -->
+        <div class="card-face login-face">
+            <h2>ورود به سامانه</h2>
+            <div class="input-group">
+                <input type="email" placeholder="ایمیل کاربری">
+            </div>
+            <div class="input-group">
+                <input type="password" placeholder="رمز عبور">
+            </div>
+            <button class="action-btn" onclick="alert('ورود موفقیت‌آمیز!')">ورود</button>
+            <button class="switch-btn" onclick="flipCard()">حساب کاربری ندارید؟ ثبت‌نام کنید</button>
+        </div>
+
+        <!-- صفحه ثبت‌نام (پشت کارت) -->
+        <div class="card-face register-face">
+            <h2>ثبت‌نام جدید</h2>
+            
+            <div class="input-group">
+                <input type="text" id="firstName" placeholder="نام">
+                <div class="error-message" id="err-firstName">لطفاً نام را وارد کنید</div>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="lastName" placeholder="نام خانوادگی">
+                <div class="error-message" id="err-lastName">لطفاً نام خانوادگی را وارد کنید</div>
+            </div>
+
+            <div class="input-group">
+                <input type="email" id="email" placeholder="جیمیل (Email)">
+                <div class="error-message" id="err-email">لطفاً جیمیل معتبر وارد کنید</div>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="emailPassword" placeholder="پسورد جیمیل">
+                <div class="error-message" id="err-emailPassword">لطفاً پسورد جیمیل را وارد کنید</div>
+            </div>
+
+            <!-- بخش کد تایید -->
+            <div class="captcha-box">
+                <span class="captcha-code" id="captchaDisplay">4982</span>
+                <button class="refresh-captcha" onclick="generateCaptcha()">تغییر کد</button>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="captchaInput" placeholder="کد تایید بالا را وارد کنید">
+                <div class="error-message" id="err-captcha">کد تایید اشتباه است یا خالی است</div>
+            </div>
+
+            <button class="action-btn" onclick="submitToDatabase()">ارسال به دیتابیس</button>
+            <button class="switch-btn" onclick="flipCard()">قبلاً ثبت‌نام کرده‌اید؟ ورود</button>
+        </div>
+
+    </div>
+
+    <script>
+        // تابع چرخش کارت (برگه)
+        function flipCard() {
+            const card = document.getElementById('cardContainer');
+            card.classList.toggle('flipped');
+        }
+
+        // تولید کد تایید تصادفی
+        let currentCaptcha = "";
+        function generateCaptcha() {
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            currentCaptcha = randomNum.toString();
+            document.getElementById('captchaDisplay').innerText = currentCaptcha;
+        }
+
+        // اجرای اولیه کد تایید هنگام لود صفحه
+        window.onload = function() {
+            generateCaptcha();
+        };
+
+        // اعتبارسنجی و ارسال به دیتابیس
+        function submitToDatabase() {
+            const firstName = document.getElementById('firstName');
+            const lastName = document.getElementById('lastName');
+            const email = document.getElementById('email');
+            const emailPassword = document.getElementById('emailPassword');
+            const captchaInput = document.getElementById('captchaInput');
+
+            let isValid = true;
+
+            // بررسی خالی بودن نام
+            if (firstName.value.trim() === "") {
+                firstName.classList.add('error');
+                document.getElementById('err-firstName').style.display = 'block';
+                isValid = false;
+            } else {
+                firstName.classList.remove('error');
+                document.getElementById('err-firstName').style.display = 'none';
+            }
+
+            // بررسی خالی بودن نام خانوادگی
+            if (lastName.value.trim() === "") {
+                lastName.classList.add('error');
+                document.getElementById('err-lastName').style.display = 'block';
+                isValid = false;
+            } else {
+                lastName.classList.remove('error');
+                document.getElementById('err-lastName').style.display = 'none';
+            }
+
+            // بررسی جیمیل
+            if (email.value.trim() === "" || !email.value.includes('@')) {
+                email.classList.add('error');
+                document.getElementById('err-email').style.display = 'block';
+                isValid = false;
+            } else {
+                email.classList.remove('error');
+                document.getElementById('err-email').style.display = 'none';
+            }
+
+            // بررسی پسورد جیمیل
+            if (emailPassword.value.trim() === "") {
+                emailPassword.classList.add('error');
+                document.getElementById('err-emailPassword').style.display = 'block';
+                isValid = false;
+            } else {
+                emailPassword.classList.remove('error');
+                document.getElementById('err-emailPassword').style.display = 'none';
+            }
+
+            // بررسی کد تایید
+            if (captchaInput.value.trim() !== currentCaptcha) {
+                captchaInput.classList.add('error');
+                document.getElementById('err-captcha').style.display = 'block';
+                isValid = false;
+            } else {
+                captchaInput.classList.remove('error');
+                document.getElementById('err-captcha').style.display = 'none';
+            }
+
+            // اگر همه فیلدها درست پر شده بود
+            if (isValid) {
+                // --- اینجا آدرس دیتابیس خودت را قرار بده (مثلاً با Fetch API یا Ajax) ---
+                const databaseURL = "YOUR_DATABASE_URL_HERE"; 
+                
+                // مثال برای ارسال (فعلاً به صورت پیام نمایشی)
+                alert("اطلاعات با موفقیت تایید شد و آماده ارسال به دیتابیس است!");
+                
+                // کد نمونه برای اتصال به دیتابیس با استفاده از fetch:
+                /*
+                fetch(databaseURL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        first_name: firstName.value,
+                        last_name: lastName.value,
+                        email: email.value,
+                        password: emailPassword.value
+                    })
+                }).then(response => response.json())
+                  .then(data => alert('ارسال شد!'));
+                */
+            }
+        }
+    </script>
+</body>
+</html>

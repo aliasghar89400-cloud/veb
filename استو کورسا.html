@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assetto Corsa | Laye Kashi Edition</title>
+    <style>
+        :root {
+            --fire-color: #ff4d00;
+            --bg-color: #050505;
+            --accent-color: #ffae00;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: white;
+            font-family: 'Tahoma', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* هدر */
+        header {
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, #1a1a1a, transparent);
+            border-bottom: 2px solid var(--fire-color);
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--fire-color);
+            text-shadow: 0 0 20px var(--fire-color);
+            letter-spacing: 5px;
+        }
+
+        /* بخش Hero با افکت حرکت موس */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                        url('assal-bg.jpg'); /* <--- عکس اصلی جاده و ماشین را اینجا بگذار */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            text-shadow: 3px 3px 15px black;
+            z-index: 2;
+        }
+
+        /* استایل دکمه‌های آتشین */
+        .btn-fire {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background: transparent;
+            color: white;
+            border: 3px solid var(--fire-color);
+            cursor: pointer;
+            position: relative;
+            transition: 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 20px;
+            z-index: 10;
+            box-shadow: 0 0 10px var(--fire-color);
+        }
+
+        .btn-fire:hover {
+            background: var(--fire-color);
+            box-shadow: 0 0 40px var(--fire-color);
+            transform: scale(1.1) rotate(-2deg); /* افکت لرزش و بزرگنمایی */
+        }
+
+        /* بخش ماشین‌ها */
+        .cars-container {
+            padding: 50px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background: #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: 0.4s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .car-card:hover {
+            border-color: var(--fire-color);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 77, 0, 0.4);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .car-card:hover img {
+            filter: brightness(1.2) contrast(1.2); /* درخشش عکس هنگام هاور */
+        }
+
+        .car-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .car-info h3 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: var(--accent-color);
+        }
+
+        /* فوتر */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #000;
+            border-top: 2px solid var(--fire-color);
+        }
+
+        /* افکت حرکت موس روی کل صفحه برای ایجاد حس لرزش */
+        .shake-effect {
+            animation: shake 0.5s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- المان صوتی (مخفی) -->
+    <audio id="exhaustSound" src="صدا۱.mp3"></audio> <!-- <--- صدای اگزوز را اینجا بگذار -->
+
+    <header>
+        <div class="logo">ASSETTO CORSA</div>
+    </header>
+
+    <section class="hero" id="heroSection">
+        <h1 id="mainTitle">لایی‌کشی ایرانی</h1>
+        <p>با ۴۰۵ و پرشیا جاده را بترکان!</p>
+        <button class="btn-fire" onclick="playExhaust()">شروع مسابقه!</button>
+    </section>
+
+    <div class="container">
+        <h2 style="text-align: center; font-size: 2.5rem; color: var(--fire-color);">انتخاب ماشین</h2>
+        
+        <div class="cars-container">
+            <!-- ماشین اول: پژو 405 -->
+            <div class="car-card" onclick="playExhaust()">
+                <img src="405.jpg" alt="Peugeot 405"> <!-- <--- عکس 405 -->
+                <div class="car-info">
+                    <h3>Peugeot 405</h3>
+                    <p>پادشاه جاده‌های ایران</p>
+                </div>
+            </div>
+
+            <!-- ماشین دوم: پرشیا -->
+            <div class="car-card" onclick="playExhaust()">
+                <img src="پرشیا.jpg" alt="Peugeot Persia"> <!-- <--- عکس پرشیا -->
+                <div class="car-info">
+                    <h3>Peugeot Persia</h3>
+                    <p>سرعت و قدرت بی‌پایان</p>
+                </div>
+            </div>
+
+            <!-- ماشین سوم: زانیتا -->
+            <div class="car-card" onclick="playExhaust()">
+                <img src="زانتیا.jpg" alt="Zanetta"> <!-- <--- عکس زانیتا -->
+                <div class="car-info">
+                    <h3>Zanetta</h3>
+                    <p>آیرودینامیک و هیجان</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Designed for Laye Kashi Fans | 2026</p>
+    </footer>
+
+    <script>
+        // تابع پخش صدای اگزوز
+        function playExhaust() {
+            const sound = document.getElementById('exhaustSound');
+            sound.currentTime = 0; // شروع از اول صدا
+            sound.play();
+            
+            // ایجاد یک لرزش کوتاه در صفحه وقتی کلیک می‌شود
+            document.body.classList.add('shake-effect');
+            setTimeout(() => {
+                document.body.classList.remove('shake-effect');
+            }, 500);
+        }
+
+        // افکت حرکت موس روی بخش Hero
+        const hero = document.getElementById('heroSection');
+        hero.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            // ایجاد حرکت ملایم پارالاکس با حرکت موس
+            hero.style.backgroundPosition = `${x * 50}% ${y * 50}%`;
+        });
+
+        // افکت لرزش وقتی موس روی دکمه‌ها می‌رود
+        const buttons = document.querySelectorAll('.btn-fire');
+        buttons.forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                // اینجا می‌توان افکت‌های بیشتری اضافه کرد
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUST | Survival Experience</title>
+    <!-- اضافه کردن کتابخانه انیمیشن برای افکت‌های خفن -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary-color: #ff3c00; /* قرمز خونی/آتشی برای Rust */
+            --bg-color: #0f0f0f;
+            --card-bg: #1c1c1c;
+            --text-color: #e0e0e0;
+            --accent-color: #4a4a4a; /* خاکستری سنگی */
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Tahoma', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* هدر */
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 90%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* بخش Hero با متن روی عکس */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
+                        url('rust-bg.jpg'); /* <--- عکس اصلی Rust را اینجا بگذار */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin: 0;
+            color: white;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #ccc;
+            margin-top: 10px;
+        }
+
+        /* بخش مطالب (Content Sections) */
+        .container {
+            padding: 60px 10%;
+        }
+
+        .content-block {
+            margin-bottom: 80px;
+            opacity: 0; /* برای انیمیشن در اسکرول */
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        /* کلاس برای فعال کردن انیمیشن موقع اسکرول */
+        .content-visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 15px;
+        }
+
+        .text-content {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #bbb;
+            text-align: justify;
+        }
+
+        /* گالری عکس‌ها */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background: var(--card-bg);
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid var(--accent-color);
+            transition: 0.4s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #050505;
+            border-top: 1px solid var(--accent-color);
+        }
+
+        /* موبایل */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            header { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">RUST SURVIVAL</div>
+        <nav>
+            <a href="#about">درباره بقا</a>
+            <a href="#news">اخبار</a>
+            <a href="#gallery">گالری خونین</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <!-- این متن روی عکس نمایش داده می‌شود -->
+        <h1 class="animate__animated animate__pulse animate__infinite">RUST</h1>
+        <p class="animate__animated animate__fadeInUp">بمان یا کشته شو!</p>
+    </section>
+
+    <div class="container">
+        
+        <!-- بخش مطالب اول -->
+        <section class="content-block" id="about">
+            <h2 class="section-title">درباره دنیای Rust</h2>
+            <div class="text-content">
+                <p>
+                    در بازی Rust، شما با هیچ چیز شروع نمی‌کنید. فقط یک سنگ و یک مشعل در دست دارید. 
+                    هدف شما این است که زنده بمانید، منابع جمع کنید، پایگاه بسازید و از بازیکنان دیگر محافظت کنید. 
+                    در این دنیای بی‌رحم، هر لحظه ممکن است مورد حمله قرار بگیرید. 
+                    ساختن تیم، مدیریت منابع و استراتژی‌های نظامی، تفاوت بین یک بقاگر و یک قربانی را رقم می‌زند.
+                </p>
+                <p>
+                    این بازی ترکیبی از ترس، هیجان و استراتژی است. شما باید یاد بگیرید که چگونه در تاریکی شب از خودتان دفاع کنید و چگونه در طول روز منابع حیاتی را به دست آورید.
+                </p>
+            </div>
+        </section>
+
+        <!-- بخش مطالب دوم -->
+        <section class="content-block" id="news">
+            <h2 class="section-title">آخرین تغییرات و آپدیت‌ها</h2>
+            <div class="text-content">
+                <p>
+                    آپدیت جدید Rust شامل اضافه شدن سلاح‌های پیشرفته، سیستم‌های دفاعی جدید برای پایگاه‌ها و تغییرات در نحوه تولید منابع است. 
+                    تیم توسعه‌دهنده همواره در تلاش است تا تعادل بین بازیکنان تازه‌وارد و حرفه‌ای را حفظ کند. 
+                    همچنین سیستم‌های فیزیک محیطی بهبود یافته‌اند تا تجربه رانندگی با ماشین‌ها و انفجارها واقعی‌تر شود.
+                </p>
+            </div>
+        </section>
+
+        <!-- بخش گالری -->
+        <section class="content-block" id="gallery">
+            <h2 class="section-title">گالری تصاویر</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="r1.png" alt="Rust 1"></div>
+                <div class="gallery-item"><img src="r2.jpg" alt="Rust 2"></div>
+                <div class="gallery-item"><img src="r3.jpg" alt="Rust 3"></div>
+                <div class="gallery-item"><img src="r4.jpg" alt="Rust 4"></div>
+         
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>ساخته شده برای طرفداران پر و پا قرص RUST | 2026</p>
+    </footer>
+
+    <script>
+        // اسکریپت برای اضافه کردن انیمیشن هنگام اسکرول کردن
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('content-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.content-block').forEach(block => {
+            observer.observe(block);
+        });
+    </script>
+
+</body>
+</html>

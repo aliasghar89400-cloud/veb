@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Euro Truck Simulator 2 | Fan Page</title>
+    <style>
+        /* تنظیمات کلی و تم گیمینگ */
+        :root {
+            --primary-color: #ff9800; /* رنگ نارنجی جاده‌ای */
+            --bg-color: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text-color: #e0e0e0;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* هدر و منو */
+        header {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 90%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* بخش اصلی (Hero Section) */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), 
+                        url('hero-bg.jpg'); /* <--- عکس اصلی خود را اینجا بگذارید */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        /* بخش گالری عکس‌ها */
+        .container {
+            padding: 50px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            border: 1px solid #333;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+
+        .gallery-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        /* فوتر */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #050505;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* ریسپانسیو برای موبایل */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            header { flex-direction: column; }
+            nav { margin-top: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ETS2 Gaming</div>
+        <nav>
+            <a href="#home">خانه</a>
+            <a href="#gallery">گالری عکس</a>
+            <a href="#about">درباره بازی</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Euro Truck Simulator 2</h1>
+        <p>تجربه بی‌نظیر رانندگی در جاده‌های اروپا</p>
+    </section>
+
+    <div class="container" id="gallery">
+        <center><h2 class="section-title">گالری اسکرین‌شات‌ها</h2></center>
+        
+        <div class="gallery-grid">
+            <!-- عکس اول -->
+            <div class="gallery-item">
+                <img src="t1.jpg" alt="Truck Screenshot 1"> <!-- <--- نام عکس خود را اینجا بنویسید -->
+                <div class="gallery-info">تصویر  از جاده</div>
+            </div>
+
+            <!-- عکس دوم -->
+            <div class="gallery-item">
+                <img src="t2.jpg" alt="Truck Screenshot 2"> <!-- <--- نام عکس خود را اینجا بنویسید -->
+                <div class="gallery-info">کامیون در حال حرکت</div>
+            </div>
+
+            <!-- عکس سوم -->
+            <div class="gallery-item">
+                <img src="t3.jpg" alt="Truck Screenshot 3"> <!-- <--- نام عکس خود را اینجا بنویسید -->
+                <div class="gallery-info"> نقشه بینظیر بازی</div>
+            </div>
+
+            <!-- می‌توانید عکس‌های بیشتری با کپی کردن کدهای بالا اضافه کنید -->
+        </div>
+    </div>
+
+    <div class="container" id="about" style="text-align: center;">
+        <h2 class="section-title">درباره این سایت</h2>
+        <p style="max-width: 800px; margin: 0 auto;">
+            این سایت مخصوص علاقه‌مندان به بازی Euro Truck Simulator 2 ساخته شده است. 
+            در اینجا می‌توانید بهترین لحظات رانندگی خود را به اشتراک بگذارید.
+        </p>
+    </div>
+
+    <footer>
+        &copy; 2026 ETS2 Fan Page | طراحی شده با عشق برای رانندگان جاده
+    </footer>
+
+</body>
+</html>
