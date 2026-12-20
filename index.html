@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پورتفولیو خفن من</title>
+    <style>
+        :root {
+            --primary-color: #00d2ff;
+            --secondary-color: #3a7bd5;
+            --bg-dark: #0f172a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tahoma', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.25rem;
+        }
+
+        /* بخش بالا: عکس در راست، توضیحات کوتاه در چپ */
+        .hero-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80vh;
+            margin-top: 3.125rem;
+        }
+
+        /* توضیحات کوتاه (سمت چپ) */
+        .hero-text {
+            flex: 1;
+            padding-left: 2.5rem;
+            text-align: right;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, #00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            max-width: 90%;
+        }
+
+        /* قاب عکس و خود عکس (سمت راست) */
+        .image-frame-container {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end; /* قرارگیری در سمت راست */
+            perspective: 1000px;
+        }
+
+        .image-frame {
+            width: 100%;
+            max-width: 350px;
+            aspect-ratio: 1 / 1;
+            border-radius: 30px;
+            background: var(--glass);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.1s ease-out;
+        }
+
+        .image-frame img {
+            width: 115%;
+            height: 115%;
+            object-fit: cover;
+            transition: transform 0.1s ease-out;
+            pointer-events: none;
+        }
+
+        /* بخش توضیحات دوم (وسط صفحه) */
+        .about-section {
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .about-card {
+            background: var(--glass);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-card h2 {
+            margin-bottom: 0.9375rem;
+            color: var(--primary-color);
+        }
+
+        /* بخش پروژه‌ها (۳ قاب: راست، وسط، چپ) */
+        .projects-section {
+            padding: 3.125rem 0;
+        }
+
+        .projects-section h2 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.875rem;
+        }
+
+        .project-card {
+            background: var(--glass);
+            min-height: 300px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5625rem;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.2);
+        }
+
+        .project-card .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8));
+            z-index: 1;
+        }
+
+        .project-card h3, .project-card p {
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-card p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 0.3125rem;
+        }
+
+        /* بخش تماس و ارتباط با ما (پایین صفحه) */
+        .contact-section {
+            padding: 6.25rem 0;
+            text-align: center;
+        }
+
+        .btn-contact {
+            display: inline-block;
+            padding: 0.9375rem 2.5rem;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 1.25rem;
+            transition: 0.3s;
+        }
+
+        .btn-contact:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--primary-color);
+        }
+
+        /* ریسپانسیو برای موبایل */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero-section { 
+                flex-direction: column-reverse; 
+                text-align: center; 
+                height: auto; 
+                margin-top: 2rem;
+                padding-bottom: 2rem;
+            }
+            .hero-text { 
+                padding: 1.5rem 0; 
+                text-align: center; 
+            }
+            .image-frame-container { 
+                justify-content: center; 
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            .projects-grid { 
+                grid-template-columns: 1fr; 
+                gap: 1.5rem;
+            }
+            .about-section {
+                padding: 3rem 0;
+            }
+            .about-card {
+                padding: 1.5rem;
+            }
+            .projects-section {
+                padding: 2.5rem 0;
+            }
+            .contact-section {
+                padding: 4rem 0;
+            }
+            .div1 {
+                margin: 2rem auto;
+            }
+        }
+        .div1 {
+            display: block;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 300px;
+            height: 100px;
+            background: #1e293b;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- بخش اول: عکس در راست، توضیحات در چپ -->
+        <section class="hero-section">
+            
+            <div class="hero-text">
+                <h1>سلام، من علی اصغر جعفری هستم</h1>
+                <p>اینجا توضیحات کوتاه و جذاب درباره خودت، تخصصت یا شعارت رو می‌نویسی تا هرکی اومد سایتت سریع متوجه بشه چکاره‌ای.</p>
+            </div>
+
+            <div class="image-frame-container">
+                <div class="image-frame" id="frame">
+                    <!-- آدرس عکس خودت رو اینجا بگذار -->
+                    <img src="ali.png" id="movingImage" alt="Profile">
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش دوم: توضیحات کامل‌تر (وسط) -->
+        <section class="about-section">
+            <div class="about-card">
+                <h2>درباره من و مهارت‌هام</h2>
+                <p>من یه دانش اموز 16 سالم که خیلی علاقه دارم در مورد طراحی سایت و برنامه نویسی
+                    <br>
+                    اموزش های که دیدم از یوتیوب و مدرسه من را به اینجا رسوند
+                    <Br>
+                    همان طور که ببینید سایت هایی که میسازم 
+                    معمولی رو به حرفه ای هست و چیز انچنانی ندارد
+                </p>
+            </div>
+        </section>
+<!-- بخش پروژه‌ها با قابلیت نمایش داخل سایت -->
+<section class="projects-section">
+    <h2 style="text-align: center; margin-bottom: 2.5rem;">نمایش زنده پروژه‌ها</h2>
+    <div class="projects-grid">
+
+        <!-- پروژه اول -->
+        <div class="project-card" style="padding: 0; overflow: hidden; min-height: 300px;">
+            <!-- این iframe سایت را داخل کارت نشان می‌دهد -->
+            <iframe src="RUST.html" width="100%" height="100%" frameborder="0"></iframe>
+            
+        </div>
+
+        <!-- پروژه دوم -->
+        <div class="project-card" style="padding: 0; overflow: hidden; min-height: 300px;">
+            <iframe src="to.html" width="100%" height="100%" frameborder="0"></iframe>
+        </div>
+
+        <!-- پروژه سوم -->
+        <div class="project-card" style="padding: 0; overflow: hidden; min-height: 300px;">
+            <iframe src="استو کورسا.html" width="100%" height="100%" frameborder="0"></iframe>
+        </div>
+<div class="div1">
+  <iframe src="ثبت نام.html" width="100%" height="100%"></iframe> 
+</div>
+    </div>
+</section>
+
+      <br><br>
+        
+
+        <!-- بخش چهارم: ارتباط با ما (برای کامل شدن سایت) -->
+        <section class="contact-section">
+            <h2>راه‌های ارتباطی</h2>
+            <p>دوست داری باهم همکاری کنیم یا پروژه‌ای بسازیم؟ پیام بده!</p>
+            <a href="mailto:aliasghar89400@gmail.com" class="btn-contact">ارسال ایمیل</a>
+        </section>
+    </div>
+
+    <script>
+        const frame = document.getElementById('frame');
+        const img = document.getElementById('movingImage');
+
+        // افکت جذاب حرکت عکس با موس داخل قاب
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+
+            frame.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            img.style.transform = `translateX(${xAxis * 2}px) translateY(${yAxis * 2}px) scale(1.15)`;
+        });
+
+        // برگشتن به حالت اول وقتی موس بیرون رفت
+        document.addEventListener('mouseleave', () => {
+            frame.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            img.style.transform = `translateX(0) translateY(0) scale(1.15)`;
+        });
+    </script>
+</body>
+</html>
